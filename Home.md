@@ -21,9 +21,9 @@ Simply-DLL - это C# Dynamic Link Library (DLL), предлагающая ба
 
 1.  **Клонируйте репозиторий:**
 
+```
 bash
   git clone [your-repository-url]
-
 ```
 
 2. Соберите DLL:
