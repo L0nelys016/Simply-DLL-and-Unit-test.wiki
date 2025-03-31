@@ -1,6 +1,6 @@
 # Wiki для Simply-DLL
 
-Эта wiki предоставляет документацию для библиотеки `Simply-DLL`, простой C# DLL, предоставляющей базовые математические функции. Она включает информацию о назначении библиотеки, установке, использовании, документацию по методам, примеры и настройку CI/CD.
+Эта wiki предоставляет документацию для библиотеки `Simply-DLL`, простой C# DLL, предоставляющей сложные математические функции. Она включает информацию о назначении библиотеки, установке, использовании, документацию по методам, примеры и настройку CI/CD.
 
 ## Обзор
 
@@ -37,18 +37,30 @@ bash
   
 ```
 
-csharp
-  using Simply_DLL;
+using Simply_DLL;
 
-  public class MyClass
-  {
-    public void DoSomething()
+namespace Simply_unit_test
+{
+    namespace Simply_DLL.Tests
     {
-      double factorialOf5 = Class1.CalculateFactorial(5);
-      bool is7Prime = Class1.IsPrime(7);
-      double tenthTerm = Class1.ArithmeticProgressionTerm(10, 2, 3);
+        public class Class1Tests
+        {
+            [Fact]
+            public void CalculateFactorial_ValidInput_ReturnsCorrectFactorial()
+            {
+                // Arrange
+                double numberToFactorial = 6; // Число, для которого вычисляем факториал
+                double expectedResult = 720; // Ожидаемый результат
+
+                // Act
+                double actualResult = Class1.CalculateFactorial(numberToFactorial); // Фактический результат
+
+                // Assert
+                Assert.Equal(expectedResult, actualResult);
+            }
+        }
     }
-  }
+}
 
 ```
 
